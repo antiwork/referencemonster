@@ -192,20 +192,20 @@ export default function SearchInterface({
   };
 
   return (
-    <div className="mb-12">
-      <form onSubmit={handleSubmit} className="mb-8">
-        <div className="flex gap-4 max-w-2xl mx-auto">
+    <div className="mb-8 sm:mb-12">
+      <form onSubmit={handleSubmit} className="mb-6 sm:mb-8">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-2xl mx-auto">
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="mistborn era 2"
-            className="flex-1 px-6 py-4 rounded-lg bg-gray-800 border border-gray-700 focus:border-blue-500 focus:outline-none text-white placeholder-gray-400 text-lg"
+            className="flex-1 px-4 py-3 sm:px-6 sm:py-4 rounded-lg bg-gray-800 border border-gray-700 focus:border-blue-500 focus:outline-none text-white placeholder-gray-400 text-base sm:text-lg"
           />
           <button
             type="submit"
             disabled={!searchTerm.trim() || loading}
-            className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all text-lg"
+            className="w-full sm:w-auto px-6 py-3 sm:px-8 sm:py-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all text-base sm:text-lg"
           >
             {loading ? "Searching..." : "Search"}
           </button>
@@ -213,8 +213,8 @@ export default function SearchInterface({
       </form>
 
       {!loading && (
-        <div className="max-w-2xl mx-auto mb-6">
-          <p className="text-gray-400 text-sm mb-3 text-center">
+        <div className="max-w-2xl mx-auto mb-4 sm:mb-6">
+          <p className="text-gray-400 text-xs sm:text-sm mb-2 sm:mb-3 text-center">
             Quick suggestions:
           </p>
           <div className="flex flex-wrap gap-2 justify-center">
@@ -222,7 +222,7 @@ export default function SearchInterface({
               <button
                 key={index}
                 onClick={() => handleSuggestionClick(suggestion)}
-                className="px-4 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 rounded-lg text-sm text-gray-300 hover:text-white transition-all"
+                className="px-3 py-1.5 sm:px-4 sm:py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 rounded-lg text-xs sm:text-sm text-gray-300 hover:text-white transition-all"
               >
                 {suggestion}
               </button>

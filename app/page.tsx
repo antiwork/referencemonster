@@ -22,12 +22,12 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen p-8">
+    <main className="min-h-screen p-4 sm:p-6 md:p-8">
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-5xl font-bold text-center mb-4 bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-3 sm:mb-4 bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
           RefMonster
         </h1>
-        <p className="text-center text-gray-400 mb-8">
+        <p className="text-center text-gray-400 mb-6 sm:mb-8 text-sm sm:text-base">
           AI-powered comprehensive reference search
         </p>
 

@@ -24,11 +24,11 @@ export default function CollageDisplay({
 
   if (loading && searchTerms.length > 0) {
     return (
-      <div className="mt-12">
-        <h2 className="text-2xl font-semibold mb-6 text-center">
+      <div className="mt-8 sm:mt-12">
+        <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6 text-center">
           Search Terms ({searchTerms.length})
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
           {searchTerms.map((termObj, index) => {
             const term = termObj.term;
             const images = termImages.get(term) || [];
@@ -92,11 +92,11 @@ export default function CollageDisplay({
   );
 
   return (
-    <div className="mt-12">
-      <h2 className="text-2xl font-semibold mb-6 text-center">
+    <div className="mt-8 sm:mt-12">
+      <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6 text-center">
         Reference Images ({allImages.length})
       </h2>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
         {allImages.map(({ url, key, term }, index) => {
           if (imageErrors.has(url)) return null;
 
