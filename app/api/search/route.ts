@@ -1,10 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 interface SearchRequest {
   query: string;
 }
@@ -40,6 +36,8 @@ export async function POST(request: NextRequest) {
     }
 
     console.log("2. API key found, length:", process.env.OPENAI_API_KEY.length);
+
+    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
     const systemPrompt = `You are an expert reference researcher operating in GPT-5 agent mode with access to the web_search tool. When given an art reference query you must:
 1. Break the query into 8-15 highly relevant visual search terms
