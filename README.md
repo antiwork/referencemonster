@@ -20,8 +20,7 @@ npm install
 
 2. Set up your API key:
 ```bash
-cp .env.example .env
-# Edit .env and add OPENAI_API_KEY=your_openai_api_key_here
+echo "OPENROUTER_API_KEY=your_openrouter_api_key_here" > .env.local
 ```
 
 3. Run the development server:
@@ -33,7 +32,16 @@ npm run dev
 
 ## Environment Variables
 
-- `OPENAI_API_KEY`: Your OpenAI API key (required)
+- `OPENROUTER_API_KEY`: Your [OpenRouter](https://openrouter.ai) API key (required). GPT-5 and its web searches run through OpenRouter. One search asks GPT-5 once for the terms and once more for each term, so give the key a monthly limit.
+
+## Hosting
+
+referencemonster.com is the Cloudflare Worker `referencemonster`, built with [OpenNext](https://opennext.js.org/cloudflare).
+
+```bash
+npm run deploy                                  # build and deploy
+npx wrangler secret put OPENROUTER_API_KEY      # set or change the key
+```
 
 ## Usage
 
@@ -56,6 +64,6 @@ The loading checklist shows:
 - React 18
 - TypeScript
 - Tailwind CSS
-- OpenAI GPT-5 API (with function calling)
+- GPT-5 through OpenRouter (Responses API)
 - Web search for dynamic image discovery
 
