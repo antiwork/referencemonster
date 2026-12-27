@@ -171,7 +171,7 @@ export default function SearchInterface({
       );
       setLoading(false);
       alert(
-        error.message || "Search failed. Please check your OPENAI_API_KEY."
+        error.message || "Search failed. Please try again later."
       );
     }
   };

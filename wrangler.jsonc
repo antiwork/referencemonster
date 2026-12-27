@@ -16,6 +16,6 @@
       "service": "referencemonster"
     }
   ],
-  // Served on referencemonster.gumroad.workers.dev only; no routes or custom domains yet
+  // referencemonster.com is a custom domain of this Worker, set in the Cloudflare dashboard
   "workers_dev": true
 }

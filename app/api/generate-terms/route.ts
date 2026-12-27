@@ -10,15 +10,18 @@ export async function POST(request: NextRequest) {
   console.log("\n=== GENERATE TERMS API CALLED ===");
 
   try {
-    if (!process.env.OPENAI_API_KEY) {
-      console.error("OPENAI_API_KEY not found in environment");
+    if (!process.env.OPENROUTER_API_KEY) {
+      console.error("OPENROUTER_API_KEY not found in environment");
       return NextResponse.json(
-        { error: "OPENAI_API_KEY not configured" },
+        { error: "Search is not set up yet" },
         { status: 500 }
       );
     }
 
-    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    const openai = new OpenAI({
+      apiKey: process.env.OPENROUTER_API_KEY,
+      baseURL: "https://openrouter.ai/api/v1",
+    });
 
     const body: GenerateTermsRequest = await request.json();
     const { query } = body;
@@ -56,7 +59,8 @@ Rules:
     const apiCallStart = Date.now();
 
     const response = await openai.responses.create({
-      model: "gpt-5",
+      model: "openai/gpt-5",
+      reasoning: { effort: "low" },
       input: `${systemPrompt}\n\n${userPrompt}`,
     });
 
